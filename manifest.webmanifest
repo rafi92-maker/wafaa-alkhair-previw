@@ -1,0 +1,25 @@
+{
+  "name": "وفاء الخير – WAFAA ALKHAIR",
+  "short_name": "وفاء الخير",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index-new.html",
+  "display": "standalone",
+  "background_color": "#21152f",
+  "theme_color": "#352044",
+  "description": "خير يصل للجميع – القرآن والأذكار والصلاة",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
