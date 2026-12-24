@@ -240,6 +240,64 @@ body,.app,button,input,select,textarea,.panel,.help-text,.daily-copy,.prayer-str
 .story-detail-page .story-visual{height:auto;aspect-ratio:16/9;background-size:cover;background-position:center}
 .story-detail-page .story-tabs button{min-height:52px}
 .story-video-player{display:none}
+
+/* Mobile preview refinement */
+.bottom-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:18px 0 8px;padding:9px;border:1px solid #c9ad7c;border-radius:20px;background:rgba(32,18,43,.88);box-shadow:0 8px 24px #09040e55}
+.bottom-nav button{min-width:0!important;margin:0!important;padding:10px 3px!important;border:1px solid #8d744f!important;border-radius:13px!important;background:linear-gradient(145deg,#513565,#2c193b)!important;color:#fff4df!important;font:700 11px Cairo,sans-serif!important}
+.bottom-nav button span{display:block;font-size:19px;margin-bottom:3px;color:#e5c887}
+.quick-nav{display:flex!important;gap:8px;position:sticky;bottom:8px;z-index:20;margin:12px auto;padding:7px;border:1px solid #c9ad7c;border-radius:16px;background:#25152feF;backdrop-filter:blur(12px);max-width:420px}
+.quick-nav button{flex:1!important;margin:0!important;padding:10px!important;border:1px solid #b99a67!important;border-radius:11px!important;background:#493057!important;color:#fff3df!important;font:700 12px Cairo,sans-serif!important}
+.panel{scroll-margin-top:12px}
+.panel button{min-height:48px}
+@media(max-width:420px){body{padding-bottom:14px!important}.app{padding:10px!important}.bottom-nav{gap:5px;padding:7px}.bottom-nav button{font-size:10px!important;padding:9px 2px!important}.hero{min-height:300px}.panel{padding:14px}}
+
+
+/* WAFAA ALKHAIR — reference-inspired screen system, royal purple + gold */
+:root{--wa-purple:#4d2674;--wa-purple-deep:#241333;--wa-gold:#d8b45f;--wa-cream:#f8f4ed;--wa-muted:#8d8294}
+@media(max-width:700px){
+ html,body{background:#f8f4ed!important;color:#30223b!important}
+ body{padding:0 0 calc(92px + env(safe-area-inset-bottom))!important}
+ .app{max-width:620px!important;min-height:100dvh!important;padding:12px 16px 28px!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,#fbf8f2 0%,#f4eff7 100%)!important;color:#30223b!important;box-shadow:none!important}
+ .app:before{display:none!important}
+ .topbar{justify-content:flex-end!important;min-height:54px!important}
+ .circle-btn{min-width:48px!important;width:48px!important;height:48px!important;padding:0!important;border-radius:50%!important;background:#fff!important;border:1px solid #e5d8c5!important;color:var(--wa-purple)!important;box-shadow:0 4px 14px #29153812!important;font-size:0!important}
+ .circle-btn span{font-size:22px!important;margin:0!important}
+ .hero{min-height:220px!important;margin:4px 0 16px!important;padding:22px 14px!important;border-radius:26px!important;border:1px solid #c9a75c!important;background:linear-gradient(145deg,rgba(43,22,63,.78),rgba(43,22,63,.92)),url('wafaa-courtyard.jpg') center/cover!important;box-shadow:0 10px 24px #28143a22!important}
+ .hero-kicker,.hero-note{color:#f7ecd9!important}
+ .brand-mark{color:#e3c77f!important}
+ .hero h1{font-size:clamp(38px,10vw,52px)!important;color:#f3dfb1!important;text-shadow:none!important}
+ .english{color:#e9d6b1!important;letter-spacing:3px!important}
+ .tagline{color:#e8cb88!important;font-size:22px!important}
+ .hero-rule{color:#d9b76a!important}
+ .prayer-strip{display:grid!important;grid-template-columns:1fr!important;gap:8px!important;margin:0 0 18px!important;padding:14px!important;border-radius:22px!important;background:linear-gradient(135deg,#42205f,#29163d)!important;border:1px solid #d4b56f!important;color:#fff6e8!important;box-shadow:0 9px 22px #2b183b20!important}
+ .prayer-meta{display:none!important}.prayer-now{padding:2px!important}.prayer-now .meta-label{color:#e3c989!important}.prayer-now strong{font-size:17px!important;color:#fff!important}.prayer-now button{margin-top:9px!important;border:1px solid #d8b45f!important;border-radius:13px!important;background:#f6eddd!important;color:#44245f!important;padding:10px 14px!important;font:700 14px Cairo,sans-serif!important}
+ .section-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:18px 3px 12px!important;color:#49305e!important;font-size:18px!important;text-align:right!important}.section-heading small{font-size:12px!important;color:#8b7b91!important}
+ .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .card{position:relative!important;display:flex!important;min-width:0!important;min-height:142px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:12px 8px!important;border:1px solid #d8c79f!important;border-radius:20px!important;background:linear-gradient(150deg,#fffefa,#f1e8d8)!important;color:#39234b!important;box-shadow:0 4px 12px #2e174014!important;text-align:center!important}
+ .card .symbol{display:grid!important;place-items:center!important;width:58px!important;height:58px!important;margin:0 auto!important;border-radius:18px!important;background:linear-gradient(145deg,#f4e8c9,#e4d3a8)!important;color:#6b477f!important;font-size:34px!important;line-height:1!important;filter:none!important}
+ .card .symbol svg{width:39px!important;height:39px!important;stroke:currentColor!important;fill:none!important;stroke-width:2.2!important}
+ .card-copy{display:block!important;width:100%!important;padding:0!important}
+ .card strong{display:block!important;margin:2px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#3e2b50!important;font-size:14px!important;line-height:1.5!important}
+ .card small{display:block!important;margin-top:2px!important;color:#8b7e8e!important;font-size:10px!important;line-height:1.5!important}
+ .card-arrow{display:none!important}
+ .bottom-nav{position:fixed!important;z-index:10000!important;left:14px!important;right:14px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important;margin:0!important;padding:8px!important;border:1px solid #e2d8e8!important;border-radius:28px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 8px 30px #2413322b!important;backdrop-filter:blur(18px)!important}
+ .bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;margin:0!important;padding:5px 3px!important;border:0!important;border-radius:20px!important;background:transparent!important;color:#857b8a!important;font:600 12px Cairo,sans-serif!important}
+ .bottom-nav button span{font-size:22px!important;margin:0!important;color:#927b9d!important}
+ .bottom-nav button.nav-home{background:#eee8f2!important;color:#4b2b67!important;font-weight:800!important}
+ .bottom-nav button.nav-home span{color:#5a3674!important}
+ .panel{margin:0!important;padding:16px 14px 24px!important;border:1px solid #d8c79f!important;border-radius:24px!important;background:linear-gradient(180deg,#fffefa,#f4edf7)!important;color:#352342!important;box-shadow:0 8px 24px #2c173b12!important;text-align:right!important}
+ .app.in-section>#panel{min-height:calc(100dvh - 22px)!important;padding:16px 14px 26px!important;background:linear-gradient(180deg,#fbf8f2,#f4eff7)!important;border:0!important;border-radius:0!important}
+ .panel h2,.app.in-section>#panel h2{position:sticky!important;top:0!important;z-index:30!important;margin:0 -2px 14px!important;padding:14px 8px!important;border:0!important;border-bottom:1px solid #e5d8c5!important;border-radius:0!important;background:rgba(250,247,241,.97)!important;color:#4d2c69!important;font-size:29px!important;text-align:center!important}
+ .panel-intro{color:#75677e!important;font-size:15px!important;line-height:1.9!important}
+ .panel button{min-height:54px!important;border:1px solid #c9ad72!important;border-radius:16px!important;background:linear-gradient(120deg,#5c3678,#39204f)!important;color:#fff8ec!important;font-size:16px!important;box-shadow:0 4px 10px #2e174015!important}
+ .panel button.back,.app.in-section>#panel>button.back{background:linear-gradient(120deg,#e6d4a8,#c6a45f)!important;color:#382348!important;border:1px solid #b18b4a!important}
+ .dhikr-card{background:#fffaf0!important;border-color:#d7c08b!important;color:#392348!important}
+ .dhikr-text{color:#392348!important}
+ .footer{color:#84758c!important}
+ .quick-nav{display:none!important}
+ .app.in-section .bottom-nav{display:none!important}
+}
+@media(min-width:701px){.bottom-nav{grid-template-columns:repeat(3,1fr)!important}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#352044">
 <style id="wafaa-mobile-redesign">
 /* Mobile-first full-screen section experience — royal purple & gold */
@@ -273,10 +331,90 @@ body,.app,button,input,select,textarea,.panel,.help-text,.daily-copy,.prayer-str
 @media(max-width:370px){.card{min-height:148px!important}.card strong{font-size:13px!important}.hero{min-height:275px!important}}
 </style>
 
+<style id="wafaa-final-comfort">
+:root{--gold:#d8b56d}
+html{scroll-behavior:smooth}
+.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:14px 0 24px!important}
+.cards .card{position:relative!important;isolation:isolate!important;overflow:hidden!important;display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;text-align:right!important;min-height:112px!important;height:clamp(108px,24vw,142px)!important;padding:14px!important;border:1px solid rgba(232,199,135,.8)!important;border-radius:22px!important;background-color:#281a3a!important;background-size:cover!important;background-position:center!important;box-shadow:0 7px 18px #10091c66!important;color:#fff!important}
+.cards .card:before{content:""!important;position:absolute!important;inset:0!important;z-index:-1!important;background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.10) 90%)!important;background-size:cover!important;background-position:center!important;opacity:1!important}
+.cards .card-quran:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('quran-card.jpg')!important}
+.cards .card-azkar:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('azkar-card.jpg')!important}
+.cards .card-prayer:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-prayer.jpg')!important}
+.cards .card-dua:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-dua.jpg')!important}
+.cards .card-qibla:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-qibla.jpg')!important}
+.cards .card-stories:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-stories.jpg')!important}
+.cards .card-mosques:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-mosques.jpg')!important}
+.cards .card-asma:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-asma.jpg')!important}
+.cards .card-tasbeeh:before{background-image:linear-gradient(0deg,rgba(23,13,36,.94),rgba(39,21,59,.05)),url('section-tasbeeh.jpg')!important}
+.cards .card .card-copy{position:relative!important;z-index:2!important;padding:0!important;width:100%!important}
+.cards .card strong{font-size:clamp(15px,3.6vw,19px)!important;color:#fff4df!important;text-shadow:0 2px 8px #000!important}
+.cards .card small{font-size:11px!important;color:#f0dfc6!important}
+.cards .card-arrow{z-index:3!important;color:#f2d18c!important}
+.cards .card .symbol{display:none!important}
+.bottom-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important;position:sticky!important;bottom:8px!important;z-index:20!important;margin:18px 0 8px!important;border:1px solid #c6a66c!important;border-radius:30px!important;background:rgba(31,19,44,.94)!important;backdrop-filter:blur(16px)!important}
+.bottom-nav button{font-size:13px!important;color:#f1e5d2!important}
+.bottom-nav button span{font-size:23px!important;color:#e4c17f!important}
+.panel{scroll-margin-top:16px}
+@media(max-width:520px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}.cards .card{min-height:108px!important;height:108px!important;border-radius:15px!important;padding:8px!important}.cards .card strong{font-size:13px!important}.cards .card small{font-size:9px!important}.cards .card-arrow{left:7px!important;bottom:7px!important;font-size:13px!important}}
+</style><style>
+.asma-item,.dua-item{display:block;width:100%;margin:9px 0;padding:14px 16px!important;text-align:right!important;border:1px solid #c6a66c!important;border-radius:16px!important;background:linear-gradient(135deg,#39244d,#21152f)!important;color:#fff4df!important}
+.asma-item strong,.asma-item small,.asma-item span{display:block}.asma-item small{margin-top:5px;color:#e4d3b7}.asma-item span{margin-top:8px;color:#e8c77f;font-size:12px}
+.dua-item{margin:12px 0}.dua-item h3{color:#f0d49a}.dua-item p{font-size:19px;line-height:2.1;color:#fff7e9}
+</style>
+<style>
+/* Settings screen: reference-inspired rows, retaining Wafaa royal purple and gold */
+.settings-wrap{display:flex;flex-direction:column;gap:12px;margin:18px 0 30px}
+.settings-group-title{margin:22px 4px 4px;color:#e8ca8c;font-size:17px;font-weight:700}
+.settings-row{width:100%;min-height:70px;display:flex;align-items:center;gap:14px;padding:14px 16px!important;border:1px solid rgba(222,190,126,.55)!important;border-radius:18px!important;background:linear-gradient(135deg,rgba(73,43,91,.92),rgba(39,24,53,.96))!important;color:#fff5e4!important;text-align:right!important;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.settings-row .settings-icon{width:34px;flex:0 0 34px;text-align:center;font-size:23px;color:#e6c47d}
+.settings-row .settings-copy{flex:1;display:flex;flex-direction:column;gap:4px}
+.settings-row .settings-copy strong{font-size:16px}
+.settings-row .settings-copy small{font-size:12px;color:#d8c8b2}
+.settings-row .settings-arrow{font-size:22px;color:#e5c27a}
+.settings-toggle{appearance:none;width:48px;height:27px;border-radius:20px;background:#75677d;position:relative;flex:0 0 48px;cursor:pointer;border:1px solid #c9a86e}
+.settings-toggle:before{content:"";position:absolute;width:19px;height:19px;top:3px;right:3px;border-radius:50%;background:#fff8e9;transition:.2s}
+.settings-toggle:checked{background:#b58a45}
+.settings-toggle:checked:before{right:24px}
+.settings-select{max-width:145px;background:#2e1e3d;color:#fff4df;border:1px solid #c7a66b;border-radius:10px;padding:9px}
+.settings-version{margin:12px 2px 0;padding:16px;border:1px solid rgba(222,190,126,.45);border-radius:16px;color:#e9d6b5;display:flex;justify-content:space-between}
+.settings-note{font-size:12px;color:#cdbb9f;line-height:1.8;margin:4px 4px 12px}
+</style>
+<style id="wafaa-reference-v4">
+:root{--w4-purple:#241333;--w4-plum:#351b49;--w4-purple2:#4a2862;--w4-gold:#d9b66f;--w4-gold-light:#f2dfb3;--w4-cream:#fff7e9}
+html,body{background:#21112d!important;color:var(--w4-cream)!important}
+body{padding:0 0 calc(92px + env(safe-area-inset-bottom))!important;margin:0!important;background:radial-gradient(ellipse at 50% 0%,#56316b 0%,#2b183c 48%,#1b1026 100%)!important;font-family:Cairo,'Noto Naskh Arabic',sans-serif!important}
+.app{width:min(100%,620px)!important;max-width:620px!important;min-height:100dvh!important;margin:0 auto!important;padding:10px 14px 112px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--w4-cream)!important}
+.app:before{display:none!important}
+.topbar{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:48px!important;padding:2px 2px 8px!important}
+.circle-btn{width:46px!important;height:46px!important;min-width:46px!important;padding:0!important;border:1px solid #e3c783!important;border-radius:50%!important;background:linear-gradient(145deg,#57316c,#281536)!important;color:#f6dfad!important;font-size:23px!important;box-shadow:0 4px 12px #10091b88!important}
+.hero{position:relative!important;min-height:210px!important;margin:0 0 14px!important;padding:22px 12px 18px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;border:1px solid #d8b66e!important;border-radius:28px!important;overflow:hidden!important;background:linear-gradient(180deg,rgba(29,13,43,.30),rgba(29,13,43,.80)),url('wafaa-mosque-header.jpg') center 42%/cover no-repeat!important;box-shadow:0 10px 28px #10091b88,inset 0 0 0 1px #fff2!important}
+.hero-kicker,.hero-note{display:none!important}.brand-mark{width:30px!important;height:30px!important;margin:0 auto 3px!important;color:#f0d28c!important}.hero h1{margin:2px 0 0!important;padding:0!important;border:0!important;background:none!important;color:#f5dfae!important;font-family:Amiri,serif!important;font-size:clamp(37px,9vw,50px)!important;line-height:1.35!important;text-shadow:0 2px 12px #13091e!important}.english{font-size:11px!important;letter-spacing:3px!important;color:#f0dfc2!important}.tagline{margin-top:2px!important;color:#f3d99f!important;font-family:Amiri,serif!important;font-size:20px!important}.hero-rule{margin:5px 0 0!important;color:#e6c47e!important}
+.prayer-strip{display:grid!important;grid-template-columns:64px 1fr auto!important;align-items:center!important;gap:10px!important;margin:0 0 14px!important;padding:12px!important;border:1px solid #d7b879!important;border-radius:22px!important;background:linear-gradient(120deg,#542d68,#291638)!important;color:#fff5e5!important;box-shadow:0 8px 22px #10091b66!important;overflow:hidden!important}
+.prayer-art{display:grid!important;place-items:center!important;width:60px!important;height:60px!important;border:1px solid #d7b879!important;border-radius:50%!important;background:linear-gradient(145deg,#77517c,#281536)!important;font-size:30px!important}
+.prayer-now{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0!important;border:0!important;text-align:right!important}.prayer-now .meta-label{font-size:12px!important;color:#e9cc8c!important}.prayer-now strong{font-size:14px!important;color:#fff5e5!important}.prayer-now small{font-size:10px!important;color:#e2d0b8!important}.prayer-open{padding:9px 11px!important;border:1px solid #f0d18b!important;border-radius:14px!important;background:linear-gradient(145deg,#e6c27a,#b78b48)!important;color:#2c1939!important;font:800 11px Cairo,sans-serif!important;white-space:nowrap!important}
+.section-heading{display:flex!important;justify-content:space-between!important;align-items:center!important;margin:12px 4px 9px!important;color:#f2d99e!important;font-size:16px!important}.section-heading small{color:#d8c7ad!important;font-size:10px!important}
+.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;margin:0 0 18px!important}
+.cards .card{position:relative!important;isolation:isolate!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;min-width:0!important;height:clamp(104px,29vw,142px)!important;min-height:104px!important;padding:8px 5px!important;overflow:hidden!important;border:1px solid #d9b976!important;border-radius:20px!important;background-color:#321a46!important;background-size:cover!important;background-position:center!important;color:#fff4df!important;box-shadow:0 5px 14px #10091b88,inset 0 0 0 1px #fff2!important;cursor:pointer!important;transition:transform .16s ease,filter .16s ease!important}
+.cards .card:before{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;display:block!important;border:0!important;border-radius:0!important;background:linear-gradient(180deg,rgba(30,13,43,.03) 5%,rgba(35,17,49,.20) 38%,rgba(26,12,39,.94) 100%)!important;opacity:1!important;pointer-events:none!important}
+.cards .card:active{transform:scale(.97)!important;filter:brightness(1.12)!important}
+.cards .card .card-copy{position:relative!important;z-index:2!important;width:100%!important;padding:0!important;text-align:center!important}
+.cards .card strong{display:block!important;margin:0!important;padding:3px 1px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#fff2d8!important;font-size:clamp(12px,3.6vw,16px)!important;line-height:1.5!important;text-shadow:0 2px 7px #12091d!important}
+.cards .card small,.cards .card-arrow{display:none!important}.cards .card .symbol{display:none!important}
+.card-quran{background-image:url('section-quran.jpg')!important}.card-azkar{background-image:url('section-azkar.jpg')!important}.card-qibla{background-image:url('section-qibla.jpg')!important}.card-dua{background-image:url('section-dua.jpg')!important}.card-mosques{background-image:url('section-mosques.jpg')!important}.card-stories{background-image:url('section-stories.jpg')!important}.card-tasbeeh{background-image:url('section-tasbeeh.jpg')!important}.card-asma{background-image:url('section-asma.jpg')!important}
+.card-listen{background:radial-gradient(circle at 50% 28%,#744b8a,#321b48 70%)!important}.card-listen:after{content:""!important;position:absolute!important;z-index:1!important;top:16%!important;left:50%!important;transform:translateX(-50%)!important;width:46px!important;height:38px!important;border:4px solid #d9b66f!important;border-bottom:0!important;border-radius:28px 28px 0 0!important;box-shadow:inset 0 0 0 2px #42234f!important}.card-listen .tile-symbol{position:absolute!important;z-index:1!important;top:27%!important;left:50%!important;transform:translateX(-50%)!important;color:#f2d99e!important;font-size:28px!important}
+.bottom-nav{position:fixed!important;left:50%!important;right:auto!important;bottom:calc(7px + env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(calc(100% - 24px),600px)!important;z-index:999!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0!important;padding:7px!important;border:1px solid #e0c27e!important;border-radius:30px!important;background:rgba(35,19,49,.96)!important;box-shadow:0 10px 30px #0b061399!important;backdrop-filter:blur(18px)!important}
+.bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-height:57px!important;margin:0!important;padding:4px!important;border:0!important;border-radius:22px!important;background:transparent!important;color:#e8d9c2!important;font:700 12px Cairo,sans-serif!important}.bottom-nav button span{font-size:23px!important;color:#e7c77f!important}.bottom-nav button.nav-home{background:linear-gradient(145deg,#e8c77f,#b88a49)!important;color:#2b1837!important;box-shadow:inset 0 0 0 1px #f9e6b5!important}.bottom-nav button.nav-home span{color:#2b1837!important}
+.panel{margin:12px 0 18px!important;padding:18px!important;border:1px solid #d9b976!important;border-radius:24px!important;background:linear-gradient(150deg,#39224b,#241532)!important;color:#fff4e4!important;box-shadow:0 10px 26px #0d071455!important}.panel h2{position:sticky!important;top:0!important;z-index:20!important;margin:0 0 12px!important;padding:10px!important;border-bottom:1px solid #d8b66f!important;border-radius:12px!important;background:rgba(43,25,58,.96)!important;color:#f0d69c!important;font-family:Amiri,serif!important;font-size:29px!important}.panel-intro{color:#eadbc4!important;line-height:1.9!important}.panel button{border-color:#d6b775!important;background:linear-gradient(135deg,#55356b,#321d46)!important;color:#fff4df!important}.panel .back{background:linear-gradient(135deg,#e6c37c,#b88a49)!important;color:#2c1837!important}
+.settings-wrap{gap:10px!important}.settings-group-title{color:#f0d69c!important}.settings-row{background:linear-gradient(135deg,#4b2d60,#2b193b)!important;border-color:#d5b775!important;color:#fff2df!important}.settings-row .settings-copy small{color:#dfcfb6!important}.settings-version{color:#ead9bd!important;border-color:#d5b775!important}
+.quick-nav{display:none!important}.footer{color:#d9c5a7!important;padding:12px 6px 0!important}
+@media(max-width:390px){.app{padding-inline:10px!important}.cards{gap:7px!important}.cards .card{height:105px!important;min-height:105px!important;border-radius:16px!important}.cards .card strong{font-size:12px!important}.hero{min-height:190px!important}.prayer-strip{grid-template-columns:50px 1fr!important}.prayer-art{width:48px!important;height:48px!important;font-size:24px!important}.prayer-open{grid-column:1/-1!important;width:100%!important}}
+@media(min-width:700px){.cards .card{height:150px!important}.hero{min-height:250px!important}}
+</style>
 </head>
 <body><main class="app">
 <div class="topbar">
-<button class="circle-btn" onclick="openSection('settings')"><span aria-hidden="true">⚙</span><b>الإعدادات</b></button>
+  <button class="circle-btn settings-shortcut" type="button" onclick="openSection('settings')" aria-label="الإعدادات">⚙</button>
+  <button class="circle-btn notification-shortcut" type="button" onclick="openSection('settings')" aria-label="التنبيهات">♧</button>
 </div>
 <header class="hero">
   <div class="hero-kicker">السلام عليكم ورحمة الله وبركاته</div>
@@ -285,19 +423,24 @@ body,.app,button,input,select,textarea,.panel,.help-text,.daily-copy,.prayer-str
   <div class="hero-rule"><span></span><i>✦</i><span></span></div>
   <div class="hero-note">رفيقك اليومي للقرآن والذكر والطمأنينة</div>
 </header>
-<section class="prayer-strip" aria-label="معلومات اليوم">
-  <div class="prayer-meta"><span class="meta-label">التاريخ</span><strong id="todayDate">اليوم</strong></div>
-  <div class="prayer-now"><span class="meta-label">مواقيت الصلاة</span><strong>تعرّف على مواقيت الصلاة</strong><button onclick="openSection('prayer')">عرض الصلاة والقبلة <span>←</span></button></div>
-  <div class="prayer-meta"><span class="meta-label">الموقع</span><strong>يُحدّد عند السماح بالموقع</strong></div>
+<section class="prayer-strip" aria-label="مواقيت الصلاة">
+  <div class="prayer-art" aria-hidden="true">🕌</div>
+  <div class="prayer-now"><span class="meta-label">مواقيت الصلاة</span><strong>صلاتك في وقتها… طمأنينة لقلبك</strong><small>اعرض مواقيت الصلاة حسب موقعك</small></div>
+  <button class="prayer-open" type="button" onclick="openSection('prayer')">عرض المواقيت <span>←</span></button>
 </section>
 <div class="section-heading"><span>أقسام التطبيق</span><small>اختر ما تحتاج إليه</small></div>
-<section class="cards">
-<button class="card card-prayer" onclick="openSection('prayer')"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 54h48M15 54V30l17-12 17 12v24M24 54V38h16v16M28 30h8M32 18V8m0 0-5 5m5-5 5 5"/><path d="M5 30 32 10l27 20"/></svg></span><span class="card-copy"><strong>الأذان ومواقيت الصلاة</strong><small>مواعيد الصلاة، الأذان، واتجاه القبلة</small></span><span class="card-arrow">←</span></button>
-<button class="card card-quran" onclick="openSection('quran')"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M7 13c10-4 18-2 25 4v39C24 49 16 48 7 52V13Zm50 0c-10-4-18-2-25 4v39c8-7 16-8 25-4V13Z"/><path d="M13 22c5-1 9 0 13 2M13 30c5-1 9 0 13 2M38 24c4-2 8-3 13-2M38 32c4-2 8-3 13-2"/></svg></span><span class="card-copy"><strong>القرآن الكريم</strong><small>المصحف، التلاوة، الأجزاء والختمة</small></span><span class="card-arrow">←</span></button>
-<button class="card card-azkar" onclick="openSection('azkar')"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="33" r="19"/><circle cx="32" cy="33" r="12"/><path d="M32 14c-2-5 0-8 5-10M32 52l-5 8m5-8 5 8"/><circle cx="32" cy="33" r="3"/></svg></span><span class="card-copy"><strong>الأذكار والتسبيح</strong><small>أذكار الصباح والمساء وعداد التسبيح</small></span><span class="card-arrow">←</span></button>
-<button class="card card-stories" onclick="openSection('stories')"><span class="symbol" aria-hidden="true">📖</span><span class="card-copy"><strong>قصص الأنبياء</strong><small>قصص موثوقة بالصوت والصورة والقراءة</small></span><span class="card-arrow">←</span></button>
+<section class="cards" aria-label="أقسام وفاء الخير">
+<button class="card card-tasbeeh" onclick="openTasbeeh()"><span class="card-copy"><strong>التسبيح</strong></span></button>
+<button class="card card-azkar" onclick="openSection('azkar')"><span class="card-copy"><strong>الأذكار</strong></span></button>
+<button class="card card-qibla" onclick="openSection('qibla')"><span class="card-copy"><strong>القبلة</strong></span></button>
+<button class="card card-dua" onclick="openSection('dua')"><span class="card-copy"><strong>الأدعية</strong></span></button>
+<button class="card card-mosques" onclick="openSection('mosques')"><span class="card-copy"><strong>المساجد</strong></span></button>
+<button class="card card-quran" onclick="openSection('quran')"><span class="card-copy"><strong>القرآن</strong></span></button>
+<button class="card card-listen" onclick="openListening()"><span class="card-copy"><strong>الاستماع</strong></span><span class="tile-symbol" aria-hidden="true">♫</span></button>
+<button class="card card-asma" onclick="openSection('asma')"><span class="card-copy"><strong>الأسماء الحسنى</strong></span></button>
+<button class="card card-stories" onclick="openSection('stories')"><span class="card-copy"><strong>قصص الأنبياء</strong></span></button>
 </section>
-<nav class="bottom-nav" aria-label="اختصارات"><button onclick="openSection('favorites')"><span>♡</span>المفضلة</button><button onclick="openSection('lastread')"><span>▣</span>آخر قراءة</button><button onclick="openSection('khatma')"><span>▤</span>ختمة القرآن</button><button onclick="openSection('progress')"><span>▥</span>تقدّمي</button></nav>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي"><button class="nav-home" onclick="goHome()"><span>⌂</span>الرئيسية</button><button onclick="openSection('quran')"><span>▣</span>القرآن</button><button onclick="openSection('stories')"><span>✦</span>استكشف</button></nav>
 <section class="panel" id="panel"><h2 id="panelTitle"></h2><div id="panelContent"></div><button class="back" onclick="goHome()">العودة إلى الرئيسية ←</button></section>
 <nav class="quick-nav" id="quickNav" aria-label="التنقل السريع"><button type="button" onclick="goHome()">⌂ الرئيسية</button><button type="button" onclick="document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'start'})">↑ أعلى القسم</button></nav>
 <footer class="footer">نسأل الله أن يجعل هذا العمل خيراً وبركة، وأن يتقبّله خالصاً لوجهه الكريم</footer></main>
@@ -306,15 +449,62 @@ const dateNode=document.getElementById("todayDate");if(dateNode){dateNode.textCo
 const content={
 quran:{title:"القرآن الكريم",text:"اختر القارئ، ثم اختر السورة لتشغيل التلاوة.",items:["عبد الرحمن السديس","عبد الرحمن مسعد","إسلام صبحي","مشاري العفاسي","محمد صديق المنشاوي","ماهر المعيقلي","عبد الباسط عبد الصمد"]},
 azkar:{title:"الأذكار والتسبيح",text:"اختر الذكر الذي تريد قراءته أو الاستماع إليه.",items:["أذكار الصباح","أذكار المساء","التسبيح","الاستغفار","الصلاة على النبي"]},stories:{title:"قصص الأنبياء",text:"اختر قصة للاستماع إليها أو قراءتها. أضيفت ملخصات أولية مستندة إلى الآيات المشار إليها.",items:[]},
-prayer:{title:"الأذان ومواقيت الصلاة",text:"اختر مواقيت الصلاة أو الأذان أو بوصلة القبلة الحية.",items:["مواقيت الصلاة","اختيار صوت المؤذن","اتجاه القبلة"]},
+prayer:{title:"الأذان ومواقيت الصلاة",text:"تابع مواقيت الصلوات، واختر صوت الأذان والتذكيرات التي تناسبك.",items:["مواقيت الصلاة","اختيار صوت المؤذن","التذكير قبل الصلاة"]},
 favorites:{title:"المفضلة",text:"ستظهر هنا العناصر التي تحفظها في المفضلة.",items:[]},lastread:{title:"آخر قراءة",text:"يمكنك العودة إلى موضعك الأخير في المصحف.",items:[]},khatma:{title:"ختمة القرآن",text:"تابع تقدمك في ختم القرآن الكريم.",items:[]},progress:{title:"تقدّمي",text:"تابع تقدمك في القراءة والأذكار.",items:[]},
-settings:{title:"الإعدادات",text:"يمكنك ضبط خيارات التطبيق.",items:["اختيار صوت التنبيهات","تجربة الصوت"]}};
+dua:{title:"الأدعية",text:"أدعية مختارة يمكنك قراءتها والاستماع إليها.",items:["دعاء دخول المنزل","دعاء الخروج من المنزل","دعاء الهم والحزن","دعاء طلب الرزق","دعاء الوالدين"]},qibla:{title:"اتجاه القبلة",text:"اسمح باستخدام الموقع لتحديد اتجاه القبلة بدقة.",items:["تحديد اتجاه القبلة"]},mosques:{title:"المساجد",text:"قسم للتعرّف على المساجد ومعلوماتها.",items:["المساجد القريبة","المساجد المفضلة"]},asma:{title:"أسماء الله الحسنى",text:"تعرّف على أسماء الله الحسنى ومعانيها.",items:[]},explore:{title:"استكشف",text:"اكتشف أبواب وفاء الخير ومحتواه.",items:["قصص الأنبياء","الأدعية","الأذكار","المساجد"]},settings:{title:"الإعدادات",text:"يمكنك ضبط خيارات التطبيق.",items:["اختيار صوت التنبيهات","تجربة الصوت"]}};
 function stopAllAudio(except=null){document.querySelectorAll('audio,video').forEach(media=>{if(media!==except){media.pause();try{media.currentTime=0}catch(e){}}});if('speechSynthesis'in window)speechSynthesis.cancel()}
 function stopSpeech(){stopAllAudio()}
 function speak(t){stopAllAudio();if(!('speechSynthesis'in window)){alert("المتصفح لا يدعم القراءة الصوتية.");return}let u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";u.rate=.8;speechSynthesis.speak(u)}
 // Audio focus: only one audio/video/TTS source may play at a time.
 document.addEventListener('play',e=>{if(e.target.matches('audio,video')){if('speechSynthesis'in window)speechSynthesis.cancel();document.querySelectorAll('audio,video').forEach(m=>{if(m!==e.target){m.pause();try{m.currentTime=0}catch(err){}}})}},true);
-function openSection(n){stopAllAudio();let s=content[n];if(!s)return;document.querySelector('.app').classList.add('in-section');document.getElementById("panelTitle").textContent=s.title;let a=document.getElementById("panelContent");a.innerHTML="";let p=document.createElement("p");p.className="panel-intro";p.textContent=s.text;a.appendChild(p);let panel=document.getElementById("panel");panel.style.display="block";window.scrollTo({top:0,behavior:"instant"});if(n==="quran"){renderQuranChoices(a,s.items)}else if(n==="azkar"){renderAzkar(a)}else if(n==="prayer"){renderPrayer(a)}else if(n==="stories"){renderStories(a)}else{s.items.forEach(x=>{let b=document.createElement("button");b.textContent=x;b.onclick=()=>speak(x);a.appendChild(b)})}}
+
+function renderSettings(area){
+ const wrap=document.createElement('div');wrap.className='settings-wrap';
+ const group=(label)=>{const t=document.createElement('div');t.className='settings-group-title';t.textContent=label;wrap.appendChild(t)};
+ const row=(icon,title,sub,action)=>{const b=document.createElement('button');b.type='button';b.className='settings-row';b.innerHTML='<span class="settings-icon">'+icon+'</span><span class="settings-copy"><strong>'+title+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="settings-arrow">‹</span>';b.onclick=action;wrap.appendChild(b);return b};
+ group('عام');
+ row('🌐','اللغة','العربية',()=>alert('اللغة العربية مفعّلة حالياً.'));
+ const notice=document.createElement('div');notice.className='settings-row';
+ notice.innerHTML='<span class="settings-icon">🔔</span><span class="settings-copy"><strong>الإشعارات</strong><small>تشغيل أو إيقاف التنبيهات</small></span>';
+ const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='settings-toggle';toggle.checked=localStorage.getItem('wafaa-notifications')!=='off';toggle.setAttribute('aria-label','تشغيل الإشعارات');
+ toggle.onchange=()=>{localStorage.setItem('wafaa-notifications',toggle.checked?'on':'off');if(toggle.checked && 'Notification' in window && Notification.permission==='default'){Notification.requestPermission().catch(()=>{});}};
+ notice.appendChild(toggle);wrap.appendChild(notice);
+ row('🎵','صوت التنبيهات','اختيار الصوت وتجربته',()=>{const choice=prompt('اختر صوت التنبيه: 1) تنبيه هادئ  2) نغمة قصيرة','1');if(choice==='1'||choice==='2'){speak(choice==='1'?'هذا مثال على صوت التنبيه الهادئ':'هذا مثال على النغمة القصيرة');}});
+ group('ادعمنا');
+ row('☆','قيّم التطبيق','شاركنا رأيك',()=>alert('شكراً لدعمك وفاء الخير.'));
+ row('↗','مشاركة التطبيق','أرسل وفاء الخير إلى من تحب',()=>{if(navigator.share){navigator.share({title:'وفاء الخير',text:'خير يصل للجميع',url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('تم نسخ رابط التطبيق.')).catch(()=>alert(location.href))}else alert(location.href)});
+ group('حول');
+ row('✉','تواصل معنا','قناة التواصل ستُضاف عند اعتماد بريد التطبيق',()=>alert('لم يتم اعتماد بريد رسمي للتواصل بعد.'));
+ row('♧','سياسة الخصوصية','معلومات حول الخصوصية',()=>alert('وفاء الخير لا يطلب إنشاء حساب. تُستخدم صلاحية الموقع فقط عند طلب مواقيت الصلاة أو اتجاه القبلة أو المساجد القريبة.'));
+ row('▤','شروط الخدمة','استخدام التطبيق',()=>alert('وفاء الخير تطبيق مجاني للتذكير والقراءة والاستماع. يُرجى التحقق من مواقيت الصلاة وفق الجهة المعتمدة في منطقتك.'));
+ const version=document.createElement('div');version.className='settings-version';version.innerHTML='<strong>الإصدار</strong><span>2.7.0</span>';wrap.appendChild(version);
+ const note=document.createElement('p');note.className='settings-note';note.textContent='وفاء الخير · خير يصل للجميع';wrap.appendChild(note);
+ area.appendChild(wrap);
+}
+
+function openTasbeeh(){openSection('azkar');const area=document.getElementById('panelContent');if(area)showDhikrGroup(area,'التسبيح')}
+function openListening(){openSection('quran');const area=document.getElementById('panelContent');if(area)showReciterChoices(area,content.quran.items)}
+function openSection(n){
+ stopAllAudio();
+ const section=content[n]; if(!section)return;
+ const app=document.querySelector('.app'); app.classList.add('in-section');
+ const title=document.getElementById('panelTitle'); title.textContent=section.title;
+ const area=document.getElementById('panelContent'); area.innerHTML='';
+ const intro=document.createElement('p'); intro.className='panel-intro'; intro.textContent=section.text; area.appendChild(intro);
+ const panel=document.getElementById('panel'); panel.style.display='block';
+ if(n==='settings') renderSettings(area);
+ else if(n==='quran') renderQuranChoices(area,section.items);
+ else if(n==='azkar') renderAzkar(area);
+ else if(n==='prayer') renderPrayer(area);
+ else if(n==='qibla') renderQibla(area);
+ else if(n==='stories') renderStories(area);
+ else if(n==='asma') renderAsma(area);
+ else if(n==='dua') renderDuas(area);
+ else if(n==='mosques') renderMosques(area);
+ else section.items.forEach(item=>{const b=document.createElement('button');b.type='button';b.textContent=item;b.onclick=()=>speak(item);area.appendChild(b)});
+ // The panel is an overlay; changing sections never moves the document to the top.
+ panel.scrollTop=0;
+}
 const azkarData={
 "أذكار الصباح":[["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده. رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",1],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.",3],["سبحان الله وبحمده.",100]],
 "أذكار المساء":[["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير. رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها.",1],["رضيت بالله رباً، وبالإسلام ديناً، وبمحمد ﷺ نبياً.",3],["أستغفر الله وأتوب إليه.",100]],
@@ -363,10 +553,8 @@ function showProphetStory(area,st){
 
 function renderPrayer(area){
  const styleBox='margin:14px 0;padding:18px;border:1px solid #c6a66c;border-radius:18px;background:linear-gradient(145deg,#352044,#21152f);color:#fff7e8;box-shadow:0 8px 22px #0003';
- const info=document.createElement('div');info.className='info-line';info.textContent='حدّد موقعك لعرض مواقيت الصلاة واتجاه القبلة الحي.';area.appendChild(info);
+ const info=document.createElement('div');info.className='info-line';info.textContent='حدّد موقعك لعرض مواقيت الصلاة اليومية.';area.appendChild(info);
  const loc=document.createElement('button');loc.type='button';loc.textContent='📍 تحديد موقعي وحساب المواقيت';loc.onclick=()=>loadPrayerData(info,area);area.appendChild(loc);
- const compass=document.createElement('section');compass.id='liveCompass';compass.style.cssText=styleBox;area.appendChild(compass);
- compass.innerHTML='<h3 style="color:#f1d9a7;font-size:25px;margin:0 0 8px">🧭 بوصلة القبلة الحية</h3><p style="line-height:1.8;color:#f5ead9">اسمح بالوصول إلى اتجاه الجهاز، ثم أمسك الهاتف بشكل أفقي وحرّكه حتى يشير السهم إلى القبلة.</p><div id="compassFace" style="width:min(76vw,280px);height:min(76vw,280px);max-width:280px;max-height:280px;margin:16px auto;border:3px solid #c6a66c;border-radius:50%;position:relative;background:radial-gradient(circle,#493356,#20152c);box-shadow:inset 0 0 25px #0008"><span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#f8e7c5;font-weight:900">شمال N</span><div id="compassArrow" style="position:absolute;left:50%;top:50%;width:8px;height:43%;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;transition:transform .12s"><div style="width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:48px solid #e8c36e;position:absolute;top:0;left:50%;transform:translateX(-50%)"></div><div style="position:absolute;top:42px;left:50%;transform:translateX(-50%);width:5px;height:62px;background:#f8eddb"></div></div><div style="position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:#f8e7c5;transform:translate(-50%,-50%);border:3px solid #9b743a"></div><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#f8e7c5">اتجاه الكعبة</span></div><div id="compassReadout" style="text-align:center;font-size:20px;font-weight:900;color:#f1d9a7">بانتظار تحديد الموقع والاتجاه</div><button id="enableCompass" type="button" style="width:100%;margin-top:12px">🧭 تفعيل البوصلة الحية</button><p id="compassStatus" role="status" style="font-size:14px;line-height:1.8;color:#e4d5c1">قد لا تتوفر البوصلة في بعض المتصفحات أو الأجهزة.</p>';
  const adhan=document.createElement('section');adhan.id='adhanBox';adhan.style.cssText=styleBox;area.appendChild(adhan);
  const heading=document.createElement('h3');heading.textContent='🔊 الأذان واختيار المؤذّن';heading.style.cssText='color:#f1d9a7;font-size:25px;margin:0 0 12px';adhan.appendChild(heading);
  const desc=document.createElement('p');desc.textContent='اختر صوت الأذان السُّني الذي تفضّله، ثم استمع إلى التسجيل التجريبي.';desc.style.cssText='line-height:1.9;color:#f5ead9';adhan.appendChild(desc);
@@ -381,8 +569,13 @@ function renderPrayer(area){
  const stop=document.createElement('button');stop.type='button';stop.textContent='■ إيقاف الأذان';stop.onclick=()=>{audio.pause();audio.currentTime=0;status.textContent='تم إيقاف الأذان.'};row.appendChild(stop);
  audio.addEventListener('error',()=>{status.textContent='تعذر تحميل هذا التسجيل حالياً. جرّب صوتاً آخر أو تحقق من اتصال الإنترنت.'});
  const note=document.createElement('p');note.textContent='تنبيه: تشغيل الأذان تلقائياً عند إغلاق التطبيق يتطلب إشعارات مجدولة في تطبيق الهاتف أو خدمة Push للويب. هذه النسخة وحدها لا تضمن تشغيل صوت الأذان في الخلفية.';note.style.cssText='font-size:14px;line-height:1.9;color:#e4d5c1;margin-top:14px';adhan.appendChild(note);
- compass.querySelector('#enableCompass').onclick=()=>enableLiveCompass(compass);
 }
+function renderQibla(area){
+ const box=document.createElement('section');box.id='liveCompass';box.style.cssText='margin:14px 0;padding:18px;border:1px solid #c6a66c;border-radius:22px;background:linear-gradient(145deg,#352044,#21152f);color:#fff7e8;text-align:center';
+ box.innerHTML='<h3 style="color:#f1d9a7;font-size:25px;margin:0 0 8px">🧭 بوصلة القبلة الحية</h3><p style="line-height:1.9;color:#f5ead9">اسمح باستخدام موقعك وحساس اتجاه الهاتف لتحديد القبلة. أمسك الهاتف بشكل أفقي وحرّكه حتى يشير السهم إلى القبلة.</p><div id="compassFace" style="width:min(76vw,280px);height:min(76vw,280px);max-width:280px;max-height:280px;margin:18px auto;border:3px solid #c6a66c;border-radius:50%;position:relative;background:radial-gradient(circle,#493356,#20152c);box-shadow:inset 0 0 25px #0008"><span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);color:#f8e7c5;font-weight:900">شمال N</span><div id="compassArrow" style="position:absolute;left:50%;top:50%;width:8px;height:43%;transform:translate(-50%,-50%) rotate(0deg);transform-origin:50% 50%;transition:transform .12s"><div style="width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:48px solid #e8c36e;position:absolute;top:0;left:50%;transform:translateX(-50%)"></div><div style="position:absolute;top:42px;left:50%;transform:translateX(-50%);width:5px;height:62px;background:#f8eddb"></div></div><div style="position:absolute;left:50%;top:50%;width:16px;height:16px;border-radius:50%;background:#f8e7c5;transform:translate(-50%,-50%);border:3px solid #9b743a"></div><span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);color:#f8e7c5">اتجاه الكعبة</span></div><div id="compassReadout" style="text-align:center;font-size:20px;font-weight:900;color:#f1d9a7">بانتظار تحديد الموقع والاتجاه</div><button id="enableCompass" type="button" style="width:100%;margin-top:12px">🧭 تفعيل البوصلة الحية</button><p id="compassStatus" role="status" style="font-size:14px;line-height:1.8;color:#e4d5c1">قد لا تتوفر البوصلة في بعض المتصفحات أو الأجهزة.</p>';
+ area.appendChild(box);box.querySelector('#enableCompass').onclick=()=>enableLiveCompass(box);
+}
+
 let currentQiblaBearing=null,compassListener=null;
 function enableLiveCompass(container){
  const status=container.querySelector('#compassStatus'),readout=container.querySelector('#compassReadout');
@@ -404,7 +597,7 @@ function enableLiveCompass(container){
  start();
 }
 
-function loadPrayerData(info,area){if(!navigator.geolocation){info.textContent='المتصفح لا يدعم تحديد الموقع.';return}info.textContent='جارٍ تحديد الموقع...';navigator.geolocation.getCurrentPosition(async pos=>{try{let lat=pos.coords.latitude,lon=pos.coords.longitude;window.WAFAA_LOCATION={lat,lon};let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`);if(!r.ok)throw Error();let j=await r.json(),times=j.data.timings;let old=area.querySelector('#prayerResults');if(old)old.remove();let box=document.createElement('div');box.id='prayerResults';let title=document.createElement('h3');title.textContent='مواقيت الصلاة اليوم';box.appendChild(title);let grid=document.createElement('div');grid.className='prayer-grid';[['الفجر',times.Fajr],['الشروق',times.Sunrise],['الظهر',times.Dhuhr],['العصر',times.Asr],['المغرب',times.Maghrib],['العشاء',times.Isha]].forEach(([n,t])=>{let d=document.createElement('div');d.className='prayer-time';d.textContent=n+'\n'+t;grid.appendChild(d)});box.appendChild(grid);area.appendChild(box);info.textContent='تم تحديد موقعك وحساب المواقيت.';if(window.WafaaNative?.schedulePrayerAlerts){window.WafaaNative.schedulePrayerAlerts({lat,lon}).then(x=>{let n=document.createElement('p');n.className='info-line';n.textContent=x?.message||'تم تحديث جدول تنبيهات الصلاة.';box.appendChild(n)}).catch(()=>{})}let compass=area.querySelector('#liveCompass');if(compass){compass.querySelector('#compassReadout').textContent='اتجاه القبلة: جارٍ الحساب...';let q=await fetch(`https://api.aladhan.com/v1/qibla/${lat}/${lon}`);if(q.ok){let qj=await q.json();currentQiblaBearing=Number(qj.data.direction);compass.querySelector('#compassReadout').textContent='اتجاه القبلة من الشمال: '+Math.round(currentQiblaBearing)+'°';}}}catch(e){info.textContent='تعذر جلب المواقيت الآن. تحقق من الإنترنت وحاول مرة أخرى.'}},err=>{info.textContent=err.code===1?'لم يتم السماح بالوصول للموقع. فعّل إذن الموقع للمتصفح.':'تعذر تحديد الموقع. حاول مرة أخرى.'},{enableHighAccuracy:true,timeout:12000})}
+function loadPrayerData(info,area){if(!navigator.geolocation){info.textContent='المتصفح لا يدعم تحديد الموقع.';return}info.textContent='جارٍ تحديد الموقع...';navigator.geolocation.getCurrentPosition(async pos=>{try{let lat=pos.coords.latitude,lon=pos.coords.longitude;window.WAFAA_LOCATION={lat,lon};let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=2`);if(!r.ok)throw Error();let j=await r.json(),times=j.data.timings;let old=area.querySelector('#prayerResults');if(old)old.remove();let box=document.createElement('div');box.id='prayerResults';let title=document.createElement('h3');title.textContent='مواقيت الصلاة اليوم';box.appendChild(title);let grid=document.createElement('div');grid.className='prayer-grid';[['الفجر',times.Fajr],['الشروق',times.Sunrise],['الظهر',times.Dhuhr],['العصر',times.Asr],['المغرب',times.Maghrib],['العشاء',times.Isha]].forEach(([n,t])=>{let d=document.createElement('div');d.className='prayer-time';d.textContent=n+'\n'+t;grid.appendChild(d)});box.appendChild(grid);area.appendChild(box);info.textContent='تم تحديد موقعك وحساب المواقيت.';if(window.WafaaNative?.schedulePrayerAlerts){window.WafaaNative.schedulePrayerAlerts({lat,lon}).then(x=>{let n=document.createElement('p');n.className='info-line';n.textContent=x?.message||'تم تحديث جدول تنبيهات الصلاة.';box.appendChild(n)}).catch(()=>{})}}catch(e){info.textContent='تعذر جلب المواقيت الآن. تحقق من الإنترنت وحاول مرة أخرى.'}},err=>{info.textContent=err.code===1?'لم يتم السماح بالوصول للموقع. فعّل إذن الموقع للمتصفح.':'تعذر تحديد الموقع. حاول مرة أخرى.'},{enableHighAccuracy:true,timeout:12000})}
 
 
 function renderQuranChoices(area,reciters){
@@ -503,6 +696,134 @@ async function showQuranPlayer(reciterName){
    await loadSurah(select.value,true);
  }catch(error){status.textContent=error.message+" تحقق من اتصال الإنترنت، ثم جرّب سورة أخرى أو قارئاً آخر."}
 }
-function goHome(){stopAllAudio();const qAudio=document.getElementById("quranAudio");if(qAudio){qAudio.pause();qAudio.currentTime=0;}document.getElementById("panel").style.display="none";document.querySelector(".app").classList.remove("in-section");window.scrollTo({top:0,behavior:"smooth"})}
+
+const allAsma=[
+['الله','المعبود بحق'],['الرحمن','واسع الرحمة'],['الرحيم','كثير الرحمة'],['الملك','مالك كل شيء'],['القدوس','المنزّه عن كل نقص'],['السلام','السالم من كل عيب'],['المؤمن','مانح الأمان'],['المهيمن','الرقيب والحافظ'],['العزيز','الغالب الذي لا يُغلب'],['الجبار','الذي تنفذ مشيئته'],['المتكبر','المتعالي عن صفات الخلق'],['الخالق','موجد الأشياء'],['البارئ','الذي خلق الخلق'],['المصور','الذي أعطى كل شيء صورته'],['الغفار','كثير المغفرة'],['القهار','الغالب لكل شيء'],['الوهاب','كثير العطاء'],['الرزاق','المتكفل بالرزق'],['الفتاح','يفتح أبواب الخير'],['العليم','المحيط بكل شيء علماً'],['القابض','يقبض بحكمته'],['الباسط','يبسط فضله ورزقه'],['الخافض','يخفض من يشاء بحكمته'],['الرافع','يرفع من يشاء'],['المعز','مانح العزة'],['المذل','يذل من يستحق'],['السميع','يسمع كل شيء'],['البصير','يرى كل شيء'],['الحكم','الحاكم بالحق'],['العدل','كامل العدل'],['اللطيف','الرفيق بعباده'],['الخبير','العالم ببواطن الأمور'],['الحليم','لا يعجل بالعقوبة'],['العظيم','صاحب العظمة'],['الغفور','واسع المغفرة'],['الشكور','يجزي على القليل بالكثير'],['العلي','المتعالي'],['الكبير','العظيم'],['الحفيظ','الحافظ لكل شيء'],['المقيت','يوصل الأقوات'],['الحسيب','الكافي لعباده'],['الجليل','ذو الجلال'],['الكريم','كثير الخير والعطاء'],['الرقيب','المطلع على كل شيء'],['المجيب','يجيب دعاء من دعاه'],['الواسع','واسع الفضل والعلم'],['الحكيم','يضع الأمور مواضعها'],['الودود','المحب لعباده المؤمنين'],['المجيد','العظيم الكريم'],['الباعث','يبعث الخلق'],['الشهيد','لا يغيب عنه شيء'],['الحق','الثابت الذي لا شك فيه'],['الوكيل','الكفيل بأمور عباده'],['القوي','كامل القوة'],['المتين','شديد القوة'],['الولي','ناصر المؤمنين'],['الحميد','المستحق للحمد'],['المحصي','أحاط بكل شيء عدداً'],['المبدئ','يبدأ الخلق'],['المعيد','يعيد الخلق'],['المحيي','واهب الحياة'],['المميت','مقدر الموت'],['الحي','كامل الحياة'],['القيوم','القائم بنفسه المقيم لغيره'],['الواجد','لا يعوزه شيء'],['الماجد','كثير المجد والشرف'],['الواحد','المتفرد'],['الصمد','المقصود في الحوائج'],['القادر','تام القدرة'],['المقتدر','كامل الاقتدار'],['المقدم','يقدم من يشاء'],['المؤخر','يؤخر من يشاء'],['الأول','ليس قبله شيء'],['الآخر','ليس بعده شيء'],['الظاهر','العالي فوق خلقه'],['الباطن','المحيط بكل شيء'],['الوالي','مالك تدبير الخلق'],['المتعالي','المنزّه عن النقائص'],['البر','كثير الإحسان'],['التواب','يقبل التوبة'],['المنتقم','يعاقب من يستحق بعدله'],['العفو','يمحو الذنوب'],['الرؤوف','شديد الرحمة'],['مالك الملك','مالك الملك كله'],['ذو الجلال والإكرام','صاحب العظمة والكرم'],['المقسط','العادل'],['الجامع','يجمع الخلائق'],['الغني','المستغني عن كل أحد'],['المغني','يغني من يشاء'],['المانع','يمنع بحكمته'],['الضار','لا يقع ضر إلا بإذنه'],['النافع','مصدر النفع'],['النور','هادي أهل السماوات والأرض'],['الهادي','يهدي إلى الحق'],['البديع','منشئ الخلق بلا مثال'],['الباقي','الدائم'],['الوارث','الباقي بعد فناء الخلق'],['الرشيد','يهدي إلى الصواب'],['الصبور','لا يعجل']
+];
+function renderAsma(area){const note=document.createElement('p');note.className='panel-intro';note.textContent='تعرّف على أسماء الله الحسنى ومعانيها. اضغط على الاسم للاستماع إليه.';area.appendChild(note);const grid=document.createElement('div');grid.className='asma-grid';area.appendChild(grid);allAsma.forEach((it,i)=>{const b=document.createElement('button');b.className='asma-item';b.innerHTML='<span class="asma-num">'+(i+1)+'</span><strong>'+it[0]+'</strong><small>'+it[1]+'</small>';b.onclick=()=>speak(it[0]+'. '+it[1]);grid.appendChild(b)})}
+const duaList=[
+['دعاء الاستفتاح','اللهم باعد بيني وبين خطاياي كما باعدت بين المشرق والمغرب، اللهم نقني من خطاياي كما ينقى الثوب الأبيض من الدنس، اللهم اغسلني من خطاياي بالماء والثلج والبرد.'],
+['دعاء دخول المنزل','بسم الله ولجنا، وبسم الله خرجنا، وعلى الله ربنا توكلنا.'],
+['دعاء الخروج من المنزل','بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.'],
+['دعاء الهم والحزن','اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والجبن والبخل، وضلع الدين وغلبة الرجال.'],
+['دعاء طلب الرزق','اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك.'],
+['دعاء الوالدين','رب ارحمهما كما ربياني صغيراً.'],
+['دعاء قبل النوم','باسمك اللهم أموت وأحيا.'],
+['دعاء الاستيقاظ','الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.'],
+['دعاء دخول المسجد','اللهم افتح لي أبواب رحمتك.'],
+['دعاء الخروج من المسجد','اللهم إني أسألك من فضلك.'],
+['دعاء الكرب','لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم.'],
+['دعاء للمريض','أسأل الله العظيم رب العرش العظيم أن يشفيك.']
+];
+function renderDuas(area){
+ const grid=document.createElement('div');grid.className='dua-list';area.appendChild(grid);
+ duaList.forEach(([name,body])=>{const card=document.createElement('article');card.className='dua-card';
+ const head=document.createElement('button');head.type='button';head.className='dua-title';head.textContent='🤲 '+name+'  ＋';
+ const text=document.createElement('p');text.className='dua-body';text.textContent=body;text.hidden=true;
+ const actions=document.createElement('div');actions.className='dua-actions';
+ const listen=document.createElement('button');listen.type='button';listen.textContent='🔊 استماع';listen.onclick=()=>speak(body);
+ const show=document.createElement('button');show.type='button';show.textContent='عرض الدعاء';show.onclick=()=>{text.hidden=!text.hidden;head.textContent='🤲 '+name+(text.hidden?'  ＋':'  −');show.textContent=text.hidden?'عرض الدعاء':'إخفاء الدعاء'};
+ head.onclick=()=>{text.hidden=!text.hidden;head.textContent='🤲 '+name+(text.hidden?'  ＋':'  −');show.textContent=text.hidden?'عرض الدعاء':'إخفاء الدعاء'};
+ const copy=document.createElement('button');copy.type='button';copy.textContent='نسخ';copy.onclick=async()=>{try{await navigator.clipboard.writeText(body);copy.textContent='تم النسخ ✓'}catch(e){copy.textContent='انسخ النص يدوياً';text.hidden=false}};
+ actions.append(listen,show,copy);card.append(head,text,actions);grid.appendChild(card)});
+}
+function renderMosques(area){
+ const p=document.createElement('p');p.className='panel-intro';p.textContent='اسمح بالموقع لعرض المساجد القريبة على الخريطة. يمكنك أيضاً فتح البحث العام.';area.appendChild(p);
+ const b=document.createElement('button');b.type='button';b.className='mosque-find';b.textContent='📍 تحديد موقعي وفتح المساجد القريبة';
+ b.onclick=()=>{if(!navigator.geolocation){location.href='https://www.google.com/maps/search/?api=1&query=mosques+near+me';return;}
+ b.disabled=true;b.textContent='جارٍ تحديد موقعك…';
+ navigator.geolocation.getCurrentPosition(pos=>{const q=encodeURIComponent('mosques');const {latitude,longitude}=pos.coords;location.href=`https://www.google.com/maps/search/${q}/@${latitude},${longitude},14z`;},()=>{b.disabled=false;b.textContent='تعذر الوصول للموقع — افتح البحث العام';b.onclick=()=>location.href='https://www.google.com/maps/search/?api=1&query=mosques+near+me';},{enableHighAccuracy:true,timeout:15000,maximumAge:60000});};area.appendChild(b);
+ const all=document.createElement('button');all.type='button';all.textContent='فتح خرائط Google والبحث عن المساجد';all.onclick=()=>location.href='https://www.google.com/maps/search/?api=1&query=mosques+near+me';area.appendChild(all);
+}
+
+function goHome(){stopAllAudio();const qAudio=document.getElementById("quranAudio");if(qAudio){qAudio.pause();qAudio.currentTime=0;}const panel=document.getElementById("panel");panel.style.display="none";document.querySelector(".app").classList.remove("in-section");window.scrollTo({top:0,behavior:"smooth"})}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 </script><script type="module" src="./native-bridge.js"></script></body></html>
+<style id="wafaa-comfort-update">
+@media(max-width:560px){
+ body{padding:0 10px 28px!important;background:#f7f4ed!important}
+ .app{padding:10px!important;max-width:100%!important}
+ .hero{min-height:245px!important;padding:18px 12px!important;border-radius:26px!important}
+ .brand-mark{width:54px!important;height:54px!important;margin:5px auto!important}
+ .hero h1{font-size:31px!important;margin:7px 0 0!important}
+ .hero-note{font-size:12px!important}
+ .prayer-strip{grid-template-columns:1fr!important;gap:0!important;margin:14px 0 20px!important;border-radius:24px!important}
+ .prayer-meta{display:none!important}
+ .prayer-now{padding:18px 14px!important;border:0!important;gap:8px!important}
+ .prayer-now .meta-label{font-size:13px!important}
+ .prayer-now strong{font-size:19px!important}
+ .prayer-now button{font-size:13px!important;padding:9px 18px!important}
+ .section-heading{text-align:right!important;font-size:20px!important;margin:20px 4px 12px!important}
+ .section-heading small{display:block!important;margin-top:3px!important;font-size:11px!important}
+ .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+ .cards .card{min-height:150px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;border-radius:22px!important;background:linear-gradient(155deg,#fffdf8,#eee6d8)!important;color:#35213f!important;box-shadow:0 4px 12px #2d1a3512!important;border:1px solid #d6c39b!important;padding:12px 8px!important}
+ .cards .card:before{display:none!important}
+ .cards .card .symbol{height:62px!important;width:62px!important;padding:0!important;margin:0 auto 7px!important;background:linear-gradient(145deg,#f4ead7,#fff)!important;border:1px solid #d8c49a!important;border-radius:19px!important;font-size:34px!important}
+ .cards .card .symbol svg{width:40px!important;height:40px!important;filter:none!important;stroke:#9b7944!important}
+ .card-copy{padding:0!important}
+ .cards .card strong{color:#392747!important;font-size:15px!important;line-height:1.5!important}
+ .cards .card small{color:#776d73!important;font-size:10px!important;line-height:1.5!important}
+ .card-arrow{display:none!important}
+ .bottom-nav{position:sticky!important;bottom:8px!important;z-index:20!important;grid-template-columns:repeat(3,1fr)!important;border-radius:28px!important;background:#fff!important;border:1px solid #e2ddd2!important;box-shadow:0 8px 25px #24132a22!important;padding:10px 6px!important}
+ .bottom-nav button{color:#655d65!important;border:0!important;font-size:12px!important}
+ .bottom-nav button span{color:#8b744d!important;font-size:22px!important}
+}
+</style>
+
+
+
+
+<style id="wafaa-professional-purple-gold-v3">
+:root{--wafaa-purple:#24152f;--wafaa-purple-2:#39234a;--wafaa-purple-3:#50345f;--wafaa-gold:#d7b879;--wafaa-gold-soft:#f0dcae;--wafaa-cream:#fbf7ef;--wafaa-text:#f8f0e4}
+html{scroll-behavior:smooth;background:var(--wafaa-purple)}
+body{background:radial-gradient(ellipse at 50% 0%,#493057 0%,#281a35 48%,#1d1327 100%)!important;color:var(--wafaa-text)!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;margin:0!important}
+.app{width:min(100%,760px)!important;max-width:760px!important;margin:0 auto!important;padding:12px 14px 26px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--wafaa-text)!important}
+.app:before{display:none!important}
+.hero{min-height:150px!important;padding:20px 14px!important;margin:0 0 12px!important;border:1px solid #d7b87988!important;border-radius:26px!important;background:linear-gradient(180deg,#1c122b50,#24152fe8),url('wafaa-mosque-header.jpg') center 42%/cover!important;box-shadow:0 12px 30px #09061055!important}
+.hero h1{color:var(--wafaa-gold-soft)!important;text-shadow:0 2px 10px #120a1c!important}.tagline,.hero-note{color:#f7ead4!important}
+.brand-mark{filter:drop-shadow(0 4px 12px #0008)}
+.section-heading{color:var(--wafaa-gold-soft)!important;text-align:right!important;font-size:21px!important;margin:16px 4px 10px!important}.section-heading small{color:#d9c9ae!important}
+.cards{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:10px 0 18px!important}
+.cards .card{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:112px!important;height:clamp(108px,29vw,148px)!important;padding:8px 6px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;text-align:center!important;border:1px solid #d7b879aa!important;border-radius:19px!important;background-color:#33213f!important;background-position:center!important;background-size:cover!important;box-shadow:0 7px 18px #10091866!important;color:#fff!important;transition:transform .18s ease,box-shadow .18s ease!important}
+.cards .card:before{content:''!important;position:absolute!important;inset:0!important;z-index:-1!important;display:block!important;background:linear-gradient(180deg,#1c122b08 8%,#1c122b42 42%,#1b112be8 100%)!important}
+.cards .card .card-copy{position:relative!important;z-index:1!important;padding:0!important;width:100%!important}
+.cards .card strong{display:block!important;color:#fff4df!important;font-family:'Amiri',serif!important;font-size:clamp(13px,3.5vw,17px)!important;line-height:1.35!important;text-shadow:0 2px 8px #09050f!important}
+.cards .card small{display:block!important;color:#f0dfc2!important;font-size:clamp(9px,2.5vw,11px)!important;line-height:1.4!important;margin-top:3px!important;text-shadow:0 1px 5px #09050f!important}
+.cards .card .card-arrow{display:none!important}
+.card-quran{background-image:url('section-quran.jpg')!important}.card-azkar{background-image:url('section-azkar.jpg')!important}.card-prayer{background-image:url('section-prayer.jpg')!important}.card-dua{background-image:url('section-dua.jpg')!important}.card-qibla{background-image:url('section-qibla.jpg')!important}.card-stories{background-image:url('section-stories.jpg')!important}.card-mosques{background-image:url('section-mosques.jpg')!important}.card-asma{background-image:url('section-asma.jpg')!important}.card-tasbeeh{background-image:url('azkar-real.jpg')!important}
+.prayer-strip{border:1px solid #d7b879aa!important;border-radius:23px!important;background:linear-gradient(135deg,#493052,#25172f)!important;color:#fff2df!important;box-shadow:0 10px 24px #0c071355!important;margin:14px 0 18px!important}
+.prayer-strip strong,.prayer-strip h3{color:var(--wafaa-gold-soft)!important}
+.bottom-nav{position:fixed!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:min(calc(100% - 24px),700px)!important;z-index:90!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:4px!important;margin:0!important;padding:8px!important;border:1px solid #d7b879!important;border-radius:26px!important;background:#24162feF!important;box-shadow:0 12px 34px #09051099!important;backdrop-filter:blur(18px)!important}
+.bottom-nav button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:54px!important;padding:5px!important;border:0!important;border-radius:18px!important;background:transparent!important;color:#e9dcc9!important;font-size:12px!important}
+.bottom-nav button span{font-size:23px!important;color:var(--wafaa-gold-soft)!important}
+.bottom-nav button:active,.cards .card:active{transform:scale(.97)!important}
+.quick-nav{display:none!important}
+.panel{display:none;position:fixed!important;z-index:120!important;inset:calc(10px + env(safe-area-inset-top)) 10px calc(82px + env(safe-area-inset-bottom))!important;width:auto!important;max-width:740px!important;margin:0 auto!important;padding:18px 16px 22px!important;overflow-y:auto!important;overscroll-behavior:contain!important;border:1px solid var(--wafaa-gold)!important;border-radius:25px!important;background:linear-gradient(155deg,#382448f7,#21152dfc)!important;color:#f8f0e4!important;box-shadow:0 20px 55px #08040dbb!important;text-align:right!important;transform:none!important;left:10px!important;right:10px!important}
+.app.in-section>.bottom-nav{display:none!important}.app.in-section #panel{display:block!important}.app.in-section>.topbar,.app.in-section>.hero,.app.in-section>.prayer-strip,.app.in-section>.section-heading,.app.in-section>.cards,.app.in-section>.home-note,.app.in-section>.daily-card,.app.in-section>.footer{display:none!important}
+.panel h2{color:var(--wafaa-gold-soft)!important;font-family:'Amiri',serif!important;font-size:29px!important;border-bottom:1px solid #d7b87988!important;padding:0 0 12px!important;margin:0 0 12px!important}
+.panel-intro{color:#e7d9c5!important;line-height:1.9!important;font-size:15px!important}
+.panel button{min-height:48px!important;border:1px solid #c9a66c!important;border-radius:15px!important;background:linear-gradient(135deg,#4b315b,#2d1c3b)!important;color:#fff4e2!important;font:600 15px Cairo,sans-serif!important;box-shadow:0 4px 12px #10081944!important}
+.panel button:disabled{opacity:.6!important}
+.panel .back{background:linear-gradient(135deg,#d9bb7d,#b58b4d)!important;color:#2b1b35!important}
+.settings-wrap{display:flex!important;flex-direction:column!important;gap:9px!important;padding:4px 0 14px!important}
+.settings-group-title{margin:14px 4px 2px!important;color:var(--wafaa-gold-soft)!important;font-size:16px!important;font-weight:800!important}
+.settings-row{width:100%!important;min-height:66px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:12px 14px!important;border:1px solid #d7b87966!important;border-radius:17px!important;background:#ffffff08!important;color:#fff2df!important;text-align:right!important}
+.settings-icon{width:38px!important;height:38px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:#d7b87920!important;color:var(--wafaa-gold-soft)!important;font-size:21px!important;flex:0 0 38px!important}
+.settings-copy{display:flex!important;flex-direction:column!important;gap:3px!important;flex:1!important}.settings-copy strong{font-size:15px!important;color:#fff4e4!important}.settings-copy small{font-size:12px!important;color:#d7c6ae!important}.settings-arrow{color:var(--wafaa-gold-soft)!important;font-size:24px!important}
+.settings-toggle{width:48px!important;height:26px!important;accent-color:#d4b16f!important}
+.settings-version{display:flex!important;justify-content:space-between!important;padding:15px!important;border:1px solid #d7b87955!important;border-radius:16px!important;color:#f3e3c8!important}
+.settings-note{text-align:center!important;color:#d7c6ae!important;font-size:12px!important}
+.asma-item,.dua-card,.dhikr-card,.story-card,.story-detail-page{border:1px solid #d7b87977!important;border-radius:17px!important;background:#ffffff08!important;color:#fff1df!important;margin:9px 0!important;padding:14px!important}
+.asma-item{width:100%!important;display:grid!important;grid-template-columns:1fr auto!important;gap:5px 12px!important;text-align:right!important}.asma-item strong{color:#f4dfb6!important}.asma-item small{color:#dfd0bb!important}.asma-item span{grid-column:1/-1!important;color:#e4c98f!important}
+.dua-title{width:100%!important;text-align:right!important}.dua-body{color:#fff0dc!important;line-height:2!important;font-size:20px!important}.dua-actions,.action-row{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin-top:10px!important}.dua-actions button,.action-row button{flex:1 1 120px!important}
+.story-visual{min-height:190px!important;border-radius:18px!important;background-size:cover!important;background-position:center!important;border:1px solid #d7b879!important}
+.info-line{color:#f1dfc0!important;line-height:1.8!important}
+input,select,textarea{max-width:100%!important}
+.footer{color:#c9b89f!important}
+@media(min-width:600px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}.cards .card{height:150px!important}.panel{left:50%!important;right:auto!important;width:min(calc(100% - 32px),740px)!important;transform:translateX(-50%)!important}}
+@media(max-width:360px){.cards{gap:7px!important}.cards .card{min-height:102px!important;border-radius:15px!important}.cards .card strong{font-size:12px!important}.cards .card small{font-size:9px!important}.app{padding-inline:9px!important}}
+</style>
+
+
+
+
