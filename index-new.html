@@ -460,28 +460,25 @@ document.addEventListener('play',e=>{if(e.target.matches('audio,video')){if('spe
 
 function renderSettings(area){
  const wrap=document.createElement('div');wrap.className='settings-wrap';
- const group=(label)=>{const t=document.createElement('div');t.className='settings-group-title';t.textContent=label;wrap.appendChild(t)};
- const row=(icon,title,sub,action)=>{const b=document.createElement('button');b.type='button';b.className='settings-row';b.innerHTML='<span class="settings-icon">'+icon+'</span><span class="settings-copy"><strong>'+title+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="settings-arrow">‹</span>';b.onclick=action;wrap.appendChild(b);return b};
- group('عام');
- row('🌐','اللغة','العربية',()=>alert('اللغة العربية مفعّلة حالياً.'));
- const notice=document.createElement('div');notice.className='settings-row';
- notice.innerHTML='<span class="settings-icon">🔔</span><span class="settings-copy"><strong>الإشعارات</strong><small>تشغيل أو إيقاف التنبيهات</small></span>';
- const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='settings-toggle';toggle.checked=localStorage.getItem('wafaa-notifications')!=='off';toggle.setAttribute('aria-label','تشغيل الإشعارات');
- toggle.onchange=()=>{localStorage.setItem('wafaa-notifications',toggle.checked?'on':'off');if(toggle.checked && 'Notification' in window && Notification.permission==='default'){Notification.requestPermission().catch(()=>{});}};
- notice.appendChild(toggle);wrap.appendChild(notice);
- row('🎵','صوت التنبيهات','اختيار الصوت وتجربته',()=>{const choice=prompt('اختر صوت التنبيه: 1) تنبيه هادئ  2) نغمة قصيرة','1');if(choice==='1'||choice==='2'){speak(choice==='1'?'هذا مثال على صوت التنبيه الهادئ':'هذا مثال على النغمة القصيرة');}});
- group('ادعمنا');
- row('☆','قيّم التطبيق','شاركنا رأيك',()=>alert('شكراً لدعمك وفاء الخير.'));
- row('↗','مشاركة التطبيق','أرسل وفاء الخير إلى من تحب',()=>{if(navigator.share){navigator.share({title:'وفاء الخير',text:'خير يصل للجميع',url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('تم نسخ رابط التطبيق.')).catch(()=>alert(location.href))}else alert(location.href)});
- group('حول');
- row('✉','تواصل معنا','قناة التواصل ستُضاف عند اعتماد بريد التطبيق',()=>alert('لم يتم اعتماد بريد رسمي للتواصل بعد.'));
- row('♧','سياسة الخصوصية','معلومات حول الخصوصية',()=>alert('وفاء الخير لا يطلب إنشاء حساب. تُستخدم صلاحية الموقع فقط عند طلب مواقيت الصلاة أو اتجاه القبلة أو المساجد القريبة.'));
- row('▤','شروط الخدمة','استخدام التطبيق',()=>alert('وفاء الخير تطبيق مجاني للتذكير والقراءة والاستماع. يُرجى التحقق من مواقيت الصلاة وفق الجهة المعتمدة في منطقتك.'));
- const version=document.createElement('div');version.className='settings-version';version.innerHTML='<strong>الإصدار</strong><span>2.7.0</span>';wrap.appendChild(version);
- const note=document.createElement('p');note.className='settings-note';note.textContent='وفاء الخير · خير يصل للجميع';wrap.appendChild(note);
+ const group=(label,caption)=>{const box=document.createElement('section');box.className='settings-group';const h=document.createElement('div');h.className='settings-group-title';h.textContent=label;box.appendChild(h);if(caption){const c=document.createElement('p');c.className='settings-group-caption';c.textContent=caption;box.appendChild(c)}wrap.appendChild(box);return box};
+ const row=(parent,icon,title,sub,action)=>{const b=document.createElement('button');b.type='button';b.className='settings-row';b.innerHTML='<span class="settings-icon" aria-hidden="true">'+icon+'</span><span class="settings-copy"><strong>'+title+'</strong>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="settings-arrow" aria-hidden="true">‹</span>';if(action)b.addEventListener('click',action);parent.appendChild(b);return b};
+ const general=group('الإعدادات العامة','تحكّم بسهولة في خيارات تطبيق وفاء الخير');
+ row(general,'🌐','لغة التطبيق','العربية',()=>alert('اللغة العربية مفعّلة حالياً.'));
+ const notify=document.createElement('div');notify.className='settings-row settings-row-static';notify.innerHTML='<span class="settings-icon">🔔</span><span class="settings-copy"><strong>الإشعارات</strong><small>السماح بالتنبيهات عندما يدعمها الجهاز</small></span>';
+ const toggle=document.createElement('input');toggle.type='checkbox';toggle.className='settings-toggle';toggle.checked=localStorage.getItem('wafaa-notifications')!=='off';toggle.setAttribute('aria-label','تفعيل الإشعارات');toggle.onchange=async()=>{localStorage.setItem('wafaa-notifications',toggle.checked?'on':'off');if(toggle.checked&&'Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}};notify.appendChild(toggle);general.appendChild(notify);
+ const audio=group('الصوت والتنبيهات','اختبر صوتاً قصيراً قبل اختيار إعداداتك');
+ row(audio,'♫','تجربة صوت التنبيه','تشغيل نغمة قصيرة',()=>{try{const C=window.AudioContext||window.webkitAudioContext;if(!C){alert('تشغيل الصوت غير مدعوم في هذا المتصفح.');return}const c=new C(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=660;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.42);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.45);o.onended=()=>c.close()}catch(e){alert('تعذر تشغيل الصوت.')} });
+ const support=group('ادعم وفاء الخير','مساهمتك تساعد على نشر الخير');
+ row(support,'☆','قيّم التطبيق','يسعدنا رأيك واقتراحاتك',()=>alert('شكراً لمحبتك ودعمك لتطبيق وفاء الخير.'));
+ row(support,'↗','مشاركة التطبيق','أرسل الرابط إلى العائلة والأصدقاء',()=>{if(navigator.share){navigator.share({title:'وفاء الخير',text:'خير يصل للجميع',url:location.href}).catch(()=>{})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('تم نسخ رابط التطبيق.')).catch(()=>alert(location.href))}else alert(location.href)});
+ const about=group('حول التطبيق','معلومات وشفافية');
+ row(about,'✉','التواصل معنا','إرسال الملاحظات والاستفسارات',()=>{location.href='mailto:?subject='+encodeURIComponent('ملاحظات تطبيق وفاء الخير')});
+ row(about,'♧','سياسة الخصوصية','لا يحتاج التطبيق إلى إنشاء حساب',()=>alert('لا يطلب وفاء الخير إنشاء حساب. لا يُطلب الوصول إلى الموقع إلا عند استخدام مواقيت الصلاة أو القبلة أو البحث عن المساجد القريبة.'));
+ row(about,'▤','شروط الاستخدام','تطبيق مجاني للتذكير والقراءة والاستماع',()=>alert('وفاء الخير تطبيق مجاني للمساعدة على القراءة والذكر والاستماع. تحقّق من مواقيت الصلاة وفق الجهة المعتمدة في منطقتك.'));
+ const version=document.createElement('div');version.className='settings-version';version.innerHTML='<span>الإصدار</span><strong>2.8.0</strong>';wrap.appendChild(version);
+ const note=document.createElement('p');note.className='settings-note';note.innerHTML='وَفَاء الخير <span>✦</span> خير يصل للجميع';wrap.appendChild(note);
  area.appendChild(wrap);
 }
-
 function openTasbeeh(){openSection('azkar');const area=document.getElementById('panelContent');if(area)showDhikrGroup(area,'التسبيح')}
 function openListening(){openSection('quran');const area=document.getElementById('panelContent');if(area)showReciterChoices(area,content.quran.items)}
 function openSection(n){
@@ -738,7 +735,10 @@ function renderMosques(area){
 
 function goHome(){stopAllAudio();const qAudio=document.getElementById("quranAudio");if(qAudio){qAudio.pause();qAudio.currentTime=0;}const panel=document.getElementById("panel");panel.style.display="none";document.querySelector(".app").classList.remove("in-section");window.scrollTo({top:0,behavior:"smooth"})}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script><script type="module" src="./native-bridge.js"></script></body></html>
+</script><script type="module" src="./native-bridge.js"></script>
+
+
+</body></html>
 <style id="wafaa-comfort-update">
 @media(max-width:560px){
  body{padding:0 10px 28px!important;background:#f7f4ed!important}
@@ -827,3 +827,23 @@ input,select,textarea{max-width:100%!important}
 
 
 
+
+<style id="wafaa-professional-redesign-2026">
+:root{--wf-purple:#281333;--wf-purple2:#3c1d50;--wf-purple3:#5b3470;--wf-gold:#e3c17b;--wf-gold2:#bd9652;--wf-cream:#fff8eb}
+html{background:#1b0d24}body{background:radial-gradient(ellipse at 50% 0%,#603b72 0%,#281333 55%,#16091d 100%)!important;color:var(--wf-cream)!important;padding:10px 10px 100px!important}
+.app{max-width:520px!important;margin:0 auto!important;padding:14px!important;border:2px solid var(--wf-gold)!important;border-radius:30px!important;background:linear-gradient(160deg,#3b1e4d 0%,#24102f 68%,#32153f 100%)!important;box-shadow:0 18px 55px #0008,inset 0 0 30px #e3c17b12!important}
+.hero{border:1px solid var(--wf-gold)!important;box-shadow:inset 0 0 35px #16091d88,0 8px 25px #0005!important;background-position:center 35%!important}
+.hero h1{color:#ffe3a0!important;text-shadow:0 2px 15px #e5bd6c66!important}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.cards .card{min-height:145px!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-direction:column!important;text-align:center!important;padding:12px 5px!important;border:1.5px solid var(--wf-gold)!important;border-radius:20px!important;background:linear-gradient(155deg,#56346a,#2b1539 75%)!important;color:#fff4df!important;box-shadow:0 6px 16px #0005,inset 0 0 18px #e3c17b12!important}
+.cards .card strong{font-family:'Amiri',serif!important;font-size:clamp(13px,3.5vw,18px)!important;color:#ffedc8!important;background:transparent!important;border:0!important;padding:4px 0!important}
+.cards .card .symbol{font-size:42px!important;height:62px!important;display:grid!important;place-items:center!important;color:var(--wf-gold)!important}
+.section-heading{color:#ffe4a5!important}.section-heading small{color:#d9c7df!important}
+.prayer-strip{border:1px solid var(--wf-gold)!important;background:linear-gradient(135deg,#51305f,#291536)!important;color:#fff1d6!important;box-shadow:0 8px 22px #0004!important}
+.bottom-nav{position:fixed!important;z-index:10000!important;left:12px!important;right:12px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;max-width:496px!important;margin:0 auto!important;display:grid!important;grid-template-columns:repeat(3,1fr)!important;padding:7px!important;border:1px solid var(--wf-gold)!important;border-radius:22px!important;background:rgba(39,19,51,.96)!important;box-shadow:0 8px 28px #0008!important;backdrop-filter:blur(18px)!important}
+.bottom-nav button{min-height:56px!important;border:0!important;border-radius:16px!important;background:transparent!important;color:#f6e8ce!important;font:700 12px Cairo,sans-serif!important}.bottom-nav button span{font-size:22px!important;color:var(--wf-gold)!important}.bottom-nav button.nav-home{background:linear-gradient(145deg,#e6c782,#b98a43)!important;color:#291333!important}.bottom-nav button.nav-home span{color:#291333!important}
+.panel{border:1px solid var(--wf-gold)!important;border-radius:24px!important;background:linear-gradient(155deg,#3b214b,#21102d)!important;color:#fff4df!important;box-shadow:0 14px 34px #0006!important;text-align:right!important;padding:18px!important}.panel h2{color:#ffe3a0!important;border-bottom:1px solid #c5a66d66;padding-bottom:14px!important;margin:0 0 12px!important}.panel-intro{color:#dfcfe3!important;font-size:14px!important;line-height:1.9!important}.panel button{background:linear-gradient(145deg,#56346a,#2b1539)!important;color:#fff4df!important;border:1px solid #c9a86c!important;border-radius:16px!important;min-height:48px!important}.panel .back{background:linear-gradient(145deg,#e7c982,#b98b45)!important;color:#2a1534!important;font-weight:800!important}
+.settings-wrap{display:flex;flex-direction:column;gap:18px;margin-top:16px}.settings-group{padding:14px 12px 10px;border:1px solid #b99a6b77;border-radius:20px;background:linear-gradient(145deg,#493057aa,#24142fbb);box-shadow:inset 0 1px 0 #fff1}.settings-group-title{font-family:'Amiri',serif;font-size:23px;font-weight:700;color:#f4d99d;margin:0 4px 3px}.settings-group-caption{margin:0 4px 12px;color:#cbbbd2;font-size:12px;line-height:1.8}.settings-row{width:100%;display:flex!important;align-items:center!important;gap:12px!important;min-height:70px!important;margin:8px 0!important;padding:10px 12px!important;text-align:right!important;border:1px solid #d3b77955!important;border-radius:16px!important;background:linear-gradient(120deg,#573b68,#34203f)!important;color:#fff5e4!important;box-shadow:0 3px 10px #0002!important}.settings-row-static{cursor:default!important}.settings-icon{flex:0 0 42px;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#e9ce91,#bb914d);color:#2d1738;font-size:22px}.settings-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.settings-copy strong{font-size:15px;color:#fff0d0}.settings-copy small{font-size:11px;color:#d4c2dc;font-weight:500}.settings-arrow{font-size:27px;color:#e8c982;line-height:1}.settings-toggle{width:46px;height:26px;accent-color:#e0bd70;flex:0 0 auto}.settings-version{display:flex;justify-content:space-between;align-items:center;padding:15px 16px;border:1px solid #b99a6b77;border-radius:16px;background:#2a1735;color:#e8d6b6}.settings-version strong{color:#f0d28e}.settings-note{text-align:center;color:#d8c6dd;font-family:'Amiri',serif;font-size:17px}.settings-note span{color:#e4c17b;padding:0 6px}
+@media(max-width:390px){.app{padding:10px!important}.cards{gap:7px!important}.cards .card{min-height:126px!important;border-radius:16px!important}.cards .card .symbol{font-size:34px!important;height:52px!important}.cards .card strong{font-size:13px!important}.settings-row{gap:8px!important;padding:9px!important}.settings-copy strong{font-size:14px}}
+@media(min-width:700px){.app{max-width:520px!important}.bottom-nav{left:calc(50% - 248px)!important;right:calc(50% - 248px)!important}}
+</style>
